@@ -48,6 +48,7 @@ Supported flags:
 - `-max_fetchers`: maximum number of concurrent connections. Default: `3`.
 - `-reference_count_threshold`: exclude images and videos embedded on more than this number of HTML pages. Default: `-1`.
 - `-enable_index_file`: enable generation of a sitemap index file, recommended for large websites. Default: `false`.
+- `-enable_lastmod`: add `<lastmod>` to sitemap entries from the `Last-Modified` response header, where the website sends one. Requires a token. Default: `false`.
 - `-max_request_retries`: number of retries for each failed request. Default: `5`.
 - `-request_retry_timeout`: timeout in seconds after a failed request. Default: `30`.
 - `-sleep_time`: seconds between each update request. Default: `5`.

@@ -6,10 +6,10 @@ import (
 	"time"
 )
 
-func doRun(urlBase64, token string, maxFetchers, referenceCountThreshold int64, enableIndexFile bool, maxRequestRetries, requestRetryTimeoutInSeconds, sleepTimeInSeconds int64) {
+func doRun(urlBase64, token string, maxFetchers, referenceCountThreshold int64, enableIndexFile, enableLastMod bool, maxRequestRetries, requestRetryTimeoutInSeconds, sleepTimeInSeconds int64) {
 	retriesCount := int64(0)
 	for {
-		if body, statusCode, contentType, stats, limitReached, ok := doRequest(urlBase64, token, maxFetchers, referenceCountThreshold, enableIndexFile); ok {
+		if body, statusCode, contentType, stats, limitReached, ok := doRequest(urlBase64, token, maxFetchers, referenceCountThreshold, enableIndexFile, enableLastMod); ok {
 			retriesCount = 0 // always reset retries count on a successful request
 
 			if contentType == "application/xml" {

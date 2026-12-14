@@ -28,6 +28,7 @@ func main() {
 	referenceCountThreshold := runFlagSet.Int64("reference_count_threshold", -1, "With the reference count threshold you can define that images and videos that are embedded on more than the selected number of HTML pages are excluded from the sitemap.")
 	maxFetchers := runFlagSet.Int64("max_fetchers", 3, "Number of the maximal concurrent connections.")
 	enableIndexFile := runFlagSet.Bool("enable_index_file", false, "Enable generation of a sitemap index file, recommended for large websites.")
+	enableLastMod := runFlagSet.Bool("enable_lastmod", false, "Add the last modification date from the Last-Modified response header to the sitemap entries. Requires a token.")
 
 	maxRequestRetries := runFlagSet.Int64("max_request_retries", 5, "Number of retries for each failed request")
 	requestRetryTimeoutInSeconds := runFlagSet.Int64("request_retry_timeout", 30, "Timeout in seconds after a failed request")
@@ -87,7 +88,7 @@ func main() {
 			log.Fatalln("could not read token from file")
 		}
 
-		doRun(urlBase64, token, *maxFetchers, *referenceCountThreshold, *enableIndexFile, *maxRequestRetries, *requestRetryTimeoutInSeconds, *sleepTimeInSeconds)
+		doRun(urlBase64, token, *maxFetchers, *referenceCountThreshold, *enableIndexFile, *enableLastMod, *maxRequestRetries, *requestRetryTimeoutInSeconds, *sleepTimeInSeconds)
 
 	default:
 		log.Fatalln("command not supported, supported commands are run, stats and download")

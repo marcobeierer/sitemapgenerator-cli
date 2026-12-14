@@ -59,13 +59,14 @@ go run . stats https://www.example.com -tokenpath token.txt
 
 Shared flag:
 
-- `-tokenpath`: path to a token file. Empty is accepted, but larger sites and saved/downloadable generated files require a token.
+- `-tokenpath`: path to a token file. Empty is accepted, but larger sites, saved/downloadable generated files, `-enable_index_file`, and `-enable_lastmod` require a token.
 
 `run` flags:
 
 - `-max_fetchers`: maximum concurrent connections. Default: `3`.
 - `-reference_count_threshold`: exclude images and videos embedded on more than this number of HTML pages. Default: `-1`.
 - `-enable_index_file`: enable sitemap index generation. Default: `false`.
+- `-enable_lastmod`: add `<lastmod>` from the crawled pages' `Last-Modified` response headers. Default: `false`.
 - `-max_request_retries`: retries for failed requests. Default: `5`.
 - `-request_retry_timeout`: seconds to wait after a failed request. Default: `30`.
 - `-sleep_time`: seconds between generation status polls. Default: `5`.
@@ -83,6 +84,8 @@ Shared flag:
 - `download` writes `sitemap.xml` first, then uses `stats` to discover indexed sitemap filenames such as `sitemap.000000.xml`.
 - `download` creates files but not missing directories. Ensure `-out_dir` exists before running it.
 - `download` does not validate HTTP status or content type before writing files. After download, verify the files are non-empty XML before treating them as valid.
+- Without a valid token, the API silently ignores `-enable_index_file` and `-enable_lastmod`.
+- `-enable_lastmod` only adds `<lastmod>` for URLs whose server sends a valid `Last-Modified` header; other entries have none.
 - The CLI uses the external API endpoint in `config.go`; commands require network access and can take a while on large sites.
 
 ## Validation Loop

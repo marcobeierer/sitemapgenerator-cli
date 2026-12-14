@@ -27,8 +27,8 @@ func readToken(tokenPath string) (string, bool) {
 }
 
 // returns body, statusCode, contentType, stats (as unparsed json) limitReached, and bool if successful
-func doRequest(urlBase64, token string, maxFetchers, referenceCountThreshold int64, enableIndexFile bool) (string, int, string, string, bool, bool) {
-	requestURL := fmt.Sprintf("%s%s?pdfs=1&origin_system=cli&max_fetchers=%d&reference_count_threshold=%d&enable_index_file=%t", endpoint, urlBase64, maxFetchers, referenceCountThreshold, enableIndexFile)
+func doRequest(urlBase64, token string, maxFetchers, referenceCountThreshold int64, enableIndexFile, enableLastMod bool) (string, int, string, string, bool, bool) {
+	requestURL := fmt.Sprintf("%s%s?pdfs=1&origin_system=cli&max_fetchers=%d&reference_count_threshold=%d&enable_index_file=%t&enable_lastmod=%t", endpoint, urlBase64, maxFetchers, referenceCountThreshold, enableIndexFile, enableLastMod)
 	req, err := http.NewRequest("GET", requestURL, nil)
 	if err != nil {
 		// err could just be invalid method or URL parse error
